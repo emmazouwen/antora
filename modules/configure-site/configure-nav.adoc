@@ -1,2 +1,2 @@
 .Configure Your Site
-* xref:configure-nav.adoc[] 
+* xref:setup-playbook.adoc[] 
