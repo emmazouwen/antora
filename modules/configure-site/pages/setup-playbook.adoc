@@ -1,3 +1,5 @@
 = Set up a Playbook
 
- The steps in the following sections will walk you through setting up a playbook that configures a site title and URL, fetches source files from repositories, and applies Antora's reference UI to the converted pages.
+The steps in the following sections will walk you through setting up a playbook that configures a site title and URL, fetches source files from repositories, and applies Antora's reference UI to the converted pages.
+
+
