@@ -1,0 +1,41 @@
+= Site Keys
+The playbook keys configured under `site` manage the site's published identity and how it interacts with certain applications once it's published.
+
+Define globally generated site files, service accounts, and other common properties under the `site` key in a playbook file. These settings are applied to the entire site when it is generated.
+
+----
+site:
+  title: Docs Site
+  url: https://docs.example.org
+  start_page: component-b::index.adoc
+  robots: allow
+  keys:
+    google_analytics: XX-123456
+----
+
+The following table describes the availabel site keys.
+
+[cols="1,3,1"]
+|===
+|Site Keys |Description |Required
+
+|xref:site-title.adoc[]
+|Specifies the title of a site.
+|Yes
+
+|xref:site-url.adoc[] 
+|Specifies the base URL of a site.
+|No but recommended
+
+|xref:site-start-page.adoc[] 
+|Accepts the resource ID of a page that specifies the start page of a site.
+|No
+
+|xref:site-robots.adoc[] 
+|Specifies whether Antora generates a _robots.txt_ file. Accepts the values allow, disallow, and a custom, multi-line string. Ignored if the sibling url key is not set.
+|No
+
+|xref:site-keys.adoc[] 
+|Account and API keys for reference by the UI templates or extensions. Accepts a map of name-value pairs that specify account identifiers for service integrations such as Google Analytics.
+|No
+|===

@@ -1,0 +1,67 @@
+= Site URL
+
+The `url` key defined under the `site` key in the palybook is optional but recommended. It defines the location where the site can be accessed when it is published. The value of this key can be an absolute URL or a root-relative URL.
+
+== Configure an absolute site URL
+
+An absolute URL value starts with a URL scheme directly followed by a colon and two forward slashes (https://) and a domain (docs.example.org). **Do not put a trailing forward slash at the end of the URL.**
+
+----
+site:
+  title: Docs for Example Site
+  url: https://docs.example.com
+----
+
+When an absolute site URL has a subpath, Antora extracts the subpath and assigns it to the site path-name for use whenever a domain-relative UTL is required.
+
+== Configure a root-relative site URL
+
+The root-relative URL is a URL that's relative to the domain, but without having to specify the domain itself. A root-relative URL must start with a forward slash (`/products`).
+
+----
+site:
+  title: Docs Hosted Somewhere
+  url: /products
+----
+
+You might use a root-relative URL instead of an absolute URL if identical sites must be published to or accessible via multiple domains. 
+
+
+== Features that depend on the site URL
+
+If an Antora site is designed to be viewable offline and from a local filesyste, the site URL is not required to build the site.
+However, certain features related to publishing requires a site URL, some even an absolute URL. This section identifies these features and which kind of site URL they required.
+
+When the site URL is set to any allowable value, the following features are enabled:
+
+* The `site-url` attribute is set on every AsciiDoc document.
+* The `site.url` property is set in the UI model (using the value of the `site.url` key in the playbook).
+* The site patchname property, `site.path` is set in the UI model (derived from the `site.url` key in the playbook).
+* The 404 page is generated.
+* The `robots.txt` file is generated if `site.robots` is also defined in the playbook.
+* Redirects include the site pathname (`site.path`), if non-empty. This does not affect the statis redirect facility, which uses relative URLs.
+* The link in the top-left corner of the navbar points to the site URL instead of a relative path.
+
+When the site URL is set to an absolute URL, the following additional features are enabled:
+
+* The sitemap fiels are generated.
+* The `page.canonicalUrl` is set in the uI model, which gets used by the reference UI to create the canonical link tag in the head.
++
+NOTE: For details about canonical URL, see xref:_canonical_url[].
+
+== When sould the site URL include a subpath
+
+The subpath of a site URL represents the location from the root of the domain where the site managed by Antora is located. In other words, the site URL takes the visitor to the URL where the redirect for the site start page is located. If your site is published to a subfolder of your domain, then the site URL should include this path (e.g., _/path/to/subfolder_).
+
+When required, Antora uses the site URL to construct absolute and domain-relative URLs to pages in your site, which will always include the subpath, if specified. This includes URLs in the sitemap (absolute URLs) as well as rewrite rules (domain-relative URLs).
+
+== Canonical URL
+
+Antora provides built-in support for canonical URLs. A canonical URL is the absolute URL of the preferred version of a page; the page you want a search engine to index.
+
+Antora computes and assigns the canonical URL to the `page.canonicalUrl` property in the UI model for any applicable page when the following requirements are met. If either of them is not met, Antora does not populate the canonical URL.
+
+* An absolute URL is assigned to the site URL.
+* The applicable page is in a component that has at least one non-prerelease version.
+
+The canonical URL is the absolute URL of the newest, non-prerelease version of a page. The canonical URL is computed by prepending the site URL (including the subpath) to the (root-relative) URL of that page.

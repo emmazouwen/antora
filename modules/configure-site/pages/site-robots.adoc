@@ -1,0 +1,68 @@
+= Robots
+
+Antora can generate a _robots.txt_ file to control which paths site crawlers can visit.
+
+The `robots` key under the site key in a playbook is optional. It accepts the following values:
+
+allow:: Allow all user agents to access all paths in the published site.
+
+disallow:: Disabllow all user agents from accessing all paths in the published site.
+
+custom multi-line string:: Non-empty, user-specfied string that is used as the contents of the generated robots.txt file.
+
+----
+site:
+  title: Site Title
+  url: https://example.org
+  robots: disallow
+----
+
+Antora will generate the _robots.txt_ file at the root of the site.
+
+The robots key depends on the sibling `url` key. If the `url` key isn't assigned a value, Antora won't generate a _robots.txt_ file even if robots is set to an allowable value.
+
+== Assign allow or disallow to robots
+
+Let's assume the `url` and `robot` keys are defined as follows:
+
+----
+site:
+  title: Demo Docs Site
+  url: https://demo.antora.org
+  robots: allow
+----
+
+This generates a _robots.txt_ file that allows user agents accesses to all of the site's paths.
+
+.Geneated robots.txt
+----
+User-agent: *
+Allow: /
+----
+
+Similarly, if disallow is assigned to the `robots` key, it generates a _robots.txt_file as follows:
+
+----
+User-agent: *
+Disallow: /
+----
+
+== Generate robots.txt with custom content
+
+Any other non-empty value assigned to robots will be used as the contents of the robots.txt file. For example, let's assume the robots key is declared as follows:
+
+----
+site:
+  title: Demo Docs Site
+  url: https://demo.antora.org
+  robots: |
+    User-agent: *
+    Disallow: /private/
+----
+
+The generated _robots.txt_ file will be as follows:
+
+----
+User-agent: *
+Disallow: /private/
+----

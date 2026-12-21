@@ -1,0 +1,43 @@
+= Content Keys
+
+The `content` category key encapsulates the list of content sources (i.e., git repositories) in an Antora site. The content sources are defined using the `sources` key. The `branches`, `tags`, and `edit_url` keys can be used to define default values for all content sources. These keys can be redefined per content source, alongside other keys that are specific to a content source.
+
+----
+content:
+  branches: [v2.0, v2.5, v3.0]
+  tags: [release/*, '!release/*-patch']
+  edit_url: '{web_url}/blob/{refname}/{path}'
+  worktrees: true
+  sources:
+  - url: https://git-service.com/org/repo-z.git
+    start_path: path-to/content-source-root
+  - url: https://git-service.com/org/repo-y.git
+----
+
+The following table describes available content keys.
+
+[cols="1,3,1"]
+|===
+|Content Keys |Description |Required
+
+|branches
+|Accepts a list of exact branch names and name patterns to use from the repository specified in the content source
+|No
+
+|edut_url
+|Accepts a URL pattern for building the URL that maps to the source view for the current page. Accommodates the following placeholder segments: `{web_url}`, `{refname}`, `{refhash}`, and `{path}`.
+|No
+
+|xref:content-sources.adoc[] 
+|Accepts a list of content source entries that specify which repositories and repository references to use as content.
+|Yes
+
+|tag
+|Accepts a list of exact tag names and name patterns to use from the repository specified in the content source.
+|No
+
+|worktrees
+|Accepts a boolean value or list of exact worktree names, name patterns, or symbolic names to control which corresponding worktrees Antora should use for any branches it selects.
+|No
+
+|===

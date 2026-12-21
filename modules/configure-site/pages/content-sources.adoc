@@ -1,0 +1,58 @@
+= Content Sources
+
+The `sources` key under the `content` category key contains a list of source entries. Each entry, designated by a hyphen, consists of a git repository location (URL or filesystem path), patterns to match branches and/or tags, an optional start path or paths, and other repository properties that Antora uses when aggregating the site content.
+
+----
+content:
+  sources:
+  - url: https://git-service.com/org/repo-z.git
+    branches: [v1.*, v2.*, !v1.2]
+    start_paths: path-to/content-source-root-{item..item}
+  - url: https://git-service.com/org/repo-y.git
+    branches: []
+    tags: [release/*, '!release/*-patch']
+    start_path: path-to/content-source-root
+    edit_url: '{web_url}/blob/{refname}/{path}'
+  - url: https://git-service.com/org/repo-x.git
+    branches: v*
+    version: true
+----
+
+.Available content source keys
+[cols="1,3,1"]
+|===
+|Sources Key |Description |Required
+
+|branches
+|Accepts a list of exact branch names and name patterns to use from the repository specified in the content source. If not specified, defaults to the value of the branches key defined on the content key.
+|No
+
+|edit_url
+|Accepts a URL pattern for building the URL that maps to the source view for the current page. Accommodates the following placeholder segments: {web_url}, {refname}, {refhash}, and {path}.
+|No
+
+|start_path
+|Specifies the relative path in the repository to a content source root's location.
+|No
+
+|start_paths
+|Accepts a list of repository relative path patterns to content source root locations, either as exact paths or shell glob patterns. Single values are coerced into an array.
+|No
+
+|tags
+|Accepts a list of exact tag names and name patterns to use from the repository specified in the content source.
+|No
+
+|url
+|Accepts the URL of a git repository, which can either be an HTTPS URL or a local filesystem path.
+|Yes
+
+|version
+|Provides a fallback value for the version key in the component `version` descriptor for all references matched.
+|No
+
+|worktrees
+|Accepts a boolean value or list of exact worktree names, name patterns, or symbolic names to control which corresponding worktrees Antora should use for any branches it selects.
+|No
+
+|===

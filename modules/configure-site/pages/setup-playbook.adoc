@@ -2,4 +2,37 @@
 
 The steps in the following sections will walk you through setting up a playbook that configures a site title and URL, fetches source files from repositories, and applies Antora's reference UI to the converted pages.
 
+== Playbook introduction
 
+An Antora playbook makes it easy for technical writers to control what content is included in your site, what user interface (UI) is applied to it, and where the site is published. The settings in the playbook file, in combination with CLI options and environment variables, tell Antora how to operate.
+
+Specifically, a playbook tells Antora:
+
+* What information should be applied to the site globally, such as its title and URL.
+* The page that sits at the root of the site, that is, home or lanidng page content.
+* Which content repositories, branches, and tags to feed into antora.
+* What AsciiDoc attributes and Asciidoctor extensions should be applied site wide.
+* Which UI bundle to use to control the visual layout, style, and behavior of the pages.
+* Where the site should be published and in what output format.
+* How and when Antora should handle source repository updates, artifact updates,and its cache.
+
+== Where is a playbook stored?
+
+A playbook is usually located in a playbook project. A playbook project repository is responsible for generating a documetation site. It's strictly a _configuration as code_ repository--it does not contain any content. Instead, it contains a playbook file, and, in certain situations, supplementeal UI fiels and extension code.
+
+== Playbook file formats
+
+Playbooks can be written in YAML, JSON, and TOML. YAML is a common configuration language for defining automated tasks and most of the playbook examples in this documentation use YAML. But you're free to use any of these formats.
+
+== Configure your site's properties using a playbook
+
+* xref:site.adoc[] 
+* xref:git.adoc[]
+* xref:antora.adoc[]
+* xref:asciidoc.adoc[]
+* xref:asciidoctor.adoc[]
+* xref:ui.adoc[]
+* xref:url.adoc[]
+* xref:output.adoc[]
+* xref:runtime.adoc[]
+* xref:network.adoc[]

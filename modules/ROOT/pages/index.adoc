@@ -1,7 +1,7 @@
 = Welcome to Antora
 
 
-== About AsciiDoc
+== About Antora
 
 Antora's site generator handles all aspects of creating a documentation site, from fetching and aggregating to converting and arranging the content to publishing the files of the generated site. This page describes that process in detail.
 
