@@ -1,0 +1,43 @@
+= UI Keys
+
+The playbook keys configured under `ui` define the location of the UI bundle and control how it is processed.
+
+----
+ui:
+  bundle:
+    url: https://example.org/docs-ui/download/latest/ui-bundle.zip
+    snapshot: true
+    start_path: dark
+  default_layout: base
+  output_dir: _/dark
+----
+
+.Available UI Keys
+[cols="1,3,1"]
+|===
+|UI Keys |Description |Required
+
+|xref:ui-bundle.adoc#_use_a_snapshot[bundle.snapshot]
+|Indicates whether the URL points to a snapshot.
+|No
+
+|xref:ui-bundle.adoc#_start_path_key[bundle.start_path]
+|Accepts a path inside the UI bundle from which files should be selected.
+|No
+
+|xref:ui-bundle.adoc#_url_key[bundle.url] 
+|Accepts a URL or filesystem path to a UI bundle archive.
+|No
+
+|xref:ui-default-layout.adoc[] 
+|Applies a layout template to pages that don't specify a page layout.
+|No
+
+|xref:ui-output.adoc[output_dir]
+|Accepts a filesystem path to the output directory where Antora writes the published site's UI files.
+|No
+
+|suppplemental_files
+|Supplemental files (aka supplemental UI) to overlay onto the UI bundle.
+|No
+|===

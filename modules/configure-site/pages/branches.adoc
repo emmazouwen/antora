@@ -1,0 +1,46 @@
+= Branches
+
+The `branches` key can be specified directly on the `content` key (which changes the default value for all content sources) or on a content source (which overrides the default value). 
+
+The `branches` key accepts a list of branch name patterns to use from the specified `url`. Each value can be an exact branch name (for example, `v2.3`, `main`) or a pattern (for example, `v2.*`, `v@({1..9})*({0..9}`)
+
+----
+content:
+  sources:
+  - url: https://git-service.com/org/repo-z.git
+    branches: [rawhide, 90.0, 93.0, dev]
+  - url: https://git-service.com/org/repo-y.git
+    branches: main
+  - url: https://git-service.com/org/repo-x.git
+    branches: [edge, v*, '!v1.*']
+----
+
+The value patterns are case insensitive. The values can be specified in a somma-separated list or as single items on individual lines. As a general rule of thumb when using YAML, it is always best to enclose values in single quotation marks.
+
+----
+content:
+  sources:
+  - url: https://git-service.com/org/repo-x.git
+    branches:
+    - edge
+    - '2.0'
+    - v*
+    - '!v1.*'
+----
+
+== Default branches filter
+
+When the `branches` key is not set on the `content` key or a content source, Antora will inherit the default branches filter, `[HEAD, v{0..9}*]`. That means Antora will use files from the current (for local) or default (for remote) branch (e.g., `main`) as well as any branch that begins with the letter v followed immediately by a number (e.g., v2.0.x).
+
+== Exclude branches by pattern
+
+You can unselect branches that were matched by a previous pattern by prefixing the value with `!`. 
+
+Here is how you exclude all branches that begin with `v` and end with `-beta`.
+
+----
+content:
+  sources:
+  - url: https://gitlab.com/antora/demo/demo-component-b.git
+    branches: [v*, '!v*-beta']
+----

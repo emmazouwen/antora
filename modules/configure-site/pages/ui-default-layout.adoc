@@ -1,0 +1,16 @@
+= Default Layout for Pages
+
+Unless the `default_layout` key is specified in the playbook, Antora applies the default layout to any page where the `page-layout` attribute isn't set. The `default` layout corresponds to the _default.hbs_ file that Antora expects to find in the layouts directory of the UI bundle.
+
+You can instruct Antora to apply a custom layout to all of the pages in a site with the `default_layout` key.
+
+----
+ui:
+  bundle:
+    url: ./../docs-ui/build/ui-bundle.zip
+  default_layout: article
+----
+
+The `default_layout` key is mapped to the `ui` key. It accepts a value that's the stem of a layout file (that is, the name of the file without the file extension). 
+
+The layout `article` will be applied to every page in the site, except for any page that has the `page-layout` attribute defined in its header.

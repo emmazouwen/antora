@@ -27,11 +27,11 @@ content:
 |Accepts a list of exact branch names and name patterns to use from the repository specified in the content source. If not specified, defaults to the value of the branches key defined on the content key.
 |No
 
-|edit_url
+|xref:edit-url.adoc[] 
 |Accepts a URL pattern for building the URL that maps to the source view for the current page. Accommodates the following placeholder segments: {web_url}, {refname}, {refhash}, and {path}.
 |No
 
-|start_path
+|xref:start-path.adoc[]
 |Specifies the relative path in the repository to a content source root's location.
 |No
 
@@ -43,7 +43,7 @@ content:
 |Accepts a list of exact tag names and name patterns to use from the repository specified in the content source.
 |No
 
-|url
+|xref:url.adoc[] 
 |Accepts the URL of a git repository, which can either be an HTTPS URL or a local filesystem path.
 |Yes
 

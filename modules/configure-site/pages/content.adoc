@@ -20,11 +20,11 @@ The following table describes available content keys.
 |===
 |Content Keys |Description |Required
 
-|branches
+|xref:branches.adoc[] 
 |Accepts a list of exact branch names and name patterns to use from the repository specified in the content source
 |No
 
-|edut_url
+|xref:edut_url.adoc[] 
 |Accepts a URL pattern for building the URL that maps to the source view for the current page. Accommodates the following placeholder segments: `{web_url}`, `{refname}`, `{refhash}`, and `{path}`.
 |No
 

@@ -1,0 +1,71 @@
+= Git Keys
+
+The playbook keys configured under `git` control the behavior of the git client used by Antora.
+
+----
+git:
+  fetch_concurrency: 3
+  fetch_depth: 0
+  ensure_git_suffix: false
+  credentials:
+    path: ./.git-credentials
+  plugins:
+    credential_manager: ./system-git-credential-manager.js
+  read_concurrency: 5
+----
+
+.Available git Keys
+[cols="1,3,1"]
+|===
+|Git Keys |Description |Required
+
+|xref:_contents_key[credentials.contents] 
+|Accepts git credentials data matching the format used by the git credential store.
+|
+
+|xref:_path_key[credentials.path] 
+|Accepts a filesystem path to a git credentials file matching the format used by the git credentials store.
+|
+
+|fetch_concurrency
+|`1` by default. Accepts any positive integer or zero. When non-zero, limits the number of concurrent fetch operations to the specified value. When zero, does not limit the number of concurrent fetch operations.
+|No
+
+|fetch_depth
+|`1` by default (latest commit). Accepts any positive integer or zero. When non-zero, limits the preferred number of recent commits that are fetched to the specified value. When zero, fetches all commits.
+|No
+
+|plugins.crednetial_manager
+|Accepts a require request that specifies the location of the code that provides a custom credential manager.
+|No
+
+|plugins.http
+|Accepts a require request that specifies the location of the code that provides a custom HTTP request handler.
+|No
+
+|ensure_git_suffix
+|`true` by default. When `true`, this key instructs the git client to automatically append .git to content sources repository URLs if absent.
+|No
+
+|read_concurrency
+|`0` by default (effectively no limit). Accepts any positive integer or zero. When non-zero, limits the number of read operations to the specified value. When zero, does not limit the number of read operations.
+|No
+|===
+
+== Git Credentials
+
+In order for Antora to access private repositories, you must supply it with authentication credentials in order to access these private repositories. By default, Antora will look for these authentication credentials in the default git credentials store. When you're using an alternate git credential store location or haven't populated the default store with credentials, you can use the credentials.path or credentials.contents keys to pass your credentials to Antora.
+
+=== path key
+
+The path key specifies a filesystem path where Antora can locate the git credential store. This `path` is configured under the `git` and `credentials` keys in a playbook. The path key accepts an absolute filesystem path or a filesystem path relative to the playbook file.
+
+----
+git:
+  credentials:
+    path: /home/user/.git-credentials
+----
+
+=== contents key
+
+IMPORTANT: Instead of using the contents key, we highly recommend populating the default credential store with your credentials or passing them using the `GIT_CREDENTIALS` environment variable. Note that the `GIT_CREDENTIALS` environment variable sets the git.credentials.contents playbook key at runtime. When using the `GIT_CREDENTIALS` environment variable, multiple credentials can be separated using commas.
