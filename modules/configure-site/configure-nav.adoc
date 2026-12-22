@@ -11,7 +11,6 @@ xref:setup-playbook.adoc[]
 ** xref:edit-url.adoc[] 
 ** xref:start-path[] 
 * xref:git.adoc[]
-** xref:
 * xref:antora.adoc[]
 * xref:asciidoc.adoc[]
 * xref:asciidoctor.adoc[]
