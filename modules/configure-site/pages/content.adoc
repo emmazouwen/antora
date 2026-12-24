@@ -24,7 +24,7 @@ The following table describes available content keys.
 |Accepts a list of exact branch names and name patterns to use from the repository specified in the content source
 |No
 
-|xref:edit_url.adoc[] 
+|xref:edit-url.adoc[] 
 |Accepts a URL pattern for building the URL that maps to the source view for the current page. Accommodates the following placeholder segments: `{web_url}`, `{refname}`, `{refhash}`, and `{path}`.
 |No
 
