@@ -1,0 +1,40 @@
+= Runtime Keys
+
+The` runtime` key manage Antora's logger, as well as its console output, caching, and remote repository update behavior.
+
+----
+runtime:
+  cache_dir: ./.cache/antora
+  fetch: true
+  log:
+    level: error
+  quiet: true
+----
+
+.Available runtime keys
+* `cache_dir`
++
+Specifies the directory where the remote repositories should be cloned and the remote UI bundle should be downloaded. It accepts a relative or absolute filesystem path.
++
+Default values:
++
+--
+** Windows: $APPDATA/antora/Caches
+--
+* `fetch`
++
+Activating the `fetch` key causes Antora to perform both of the following each time it runs:
++
+--
+** Run a fetch operation for all remote content sources repositories Antora has cloned, or clone them otherwise.
+** Download the remote UI bundle if it's marked as a snapshot, even if it has already been downloaded.
+--
+* `xref:runtime-log.adoc[log]`
++
+The `log` key accepts a list of built-in key-value pairs that configure the log level (`level`), failure level (`failure_level`), and display format (`format`).
+* `quiet`
++
+Prevents any messages from being written to stdout. The default value is `false` (messages are written to stdout).
+* `silent`
++
+Suppresses all messages, including log messages (by forcefully setting the log level to silent). The default value is `false`.
