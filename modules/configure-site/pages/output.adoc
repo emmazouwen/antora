@@ -38,7 +38,7 @@ output:
 |Specifies the transport protocol Antora uses to publish the site. Accepts the built-in `fs` or `archive` values. Custom providers can also be specified. Multiple providers can be specified under destinations.
 |No
 
-|dir
+|xref:_dir_key[dir]
 |Specifies an output directory when the site is published using the primary `fs` destination (either when no destinations are specified or the first entry specified under destinations whose provider is `fs` and whose `path` key is not set). This key is effectively the value for the primary `fs` destination.
 |No
 |===
