@@ -1,6 +1,6 @@
 name: antora
 title: Antora
-version: '1.0'
+version: '0.6'
 asciidoc:
   attributes:
     source-language: asciidoc@
