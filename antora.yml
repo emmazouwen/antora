@@ -1,6 +1,7 @@
 name: antora
 title: Antora
 version: 'antora-0.6'
+prerelease: true
 asciidoc:
   attributes:
     source-language: asciidoc@
