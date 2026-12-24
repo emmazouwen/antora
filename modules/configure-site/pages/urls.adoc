@@ -1,0 +1,239 @@
+= URLs Keys
+
+The playbook keys configured under urls manage the site's published URLs and redirects.
+
+----
+urls:
+  html_extension_style: drop
+  redirect_facility: nginx
+  latest_version_segment_strategy: redirect:to
+  latest_version_segment: stable
+  latest_prerelease_version_segment: unstable
+----
+
+.Available urls keys
+[cols="1,3,1"]
+|===
+|URLs Keys |Description |Required
+
+|html_extension_style
+|Specifies the user-facing URL extension used for HTML pages. Accepts the values `default`, `drop`, and `indexify`.
+|No
+
+|latest_prerelease_version_segment
+|Symbolic prerelease version that Antora uses to replace the actual version in the version segment of page and asset URLs. Only applies to the latest prerelease component version.
+|No
+
+|latest_version_segment
+|Symbolic version that Antora uses to replace the actual version in the version segment of page and asset URLs. Only applies to the latest component version.
+|No
+
+|latest_version_segment_strategy
+|Controls the replacement and redirect direction between URLs containing the actual version and URLs containing the symbolic version. Only applies to the latest component version or latest prerelease component version. Accepts the values `replace`, `redirect:to`, and `redirect:from`.
+|No
+
+|redirect_facility
+|Specifies whether Antora generates redirects as static HTML refresh pages or redirect configuration files. Accepts the values `disabled`, `gitlab`, `httpd`, `netlify`, `nginx`, and `static`.
+|No
+|===
+
+== html_extension_style key
+
+The `html_extension_style` key accepts the following values:
+
+default::
+Published page URLs are displayed with the `.html` extension, that is, `https://base-url.com/component/version/module/my-file.html`. 
+
+indexify:: The `.html` extension is dropped and a forward slash (/) is appended to the end of the published page URLs, that is, `https://base-url.com/component/version/module/my-file/`. This is the preferred style if you don't want the `.html` extension to appear in URLs.
+
+drop:: The `.html` extension is dropped from the end of the published page URLs, that is, `https://base-url.com/component/version/module/my-file`. This style requires support from the web server and should only be used if you're comfortable applying the necessary web server configuration.
+
+== latest_version_segment key
+
+The `latest_version_segment` key replaces the actual version with the symbolic version in the published URLs of the latest component versions. As the key's name implies, it only applies to the latest version of each component version in a site.
+
+=== Value requirement
+
+The same requirements that apply to the value of the `version` key of a component descriptor file also apply to the latest_version_segment key. The value can contain letters, numbers, periods (.), underscores (_), and hyphens (-). 
+
+=== Specify a latest version segment
+
+Suppose a component defines its versions in the component descriptor files as follows:
+
+----
+name: colorado
+version: '5.2'
+----
+
+----
+name: colorado
+version: '5.6'
+----
+
+Both versions have a page named _tour.adoc_ that belongs to the module _get-started_. 
+
+The URL of the page in either version will be displayed as follws:
+
+.Example: latest_version_segment=latest
+[cols="2a, 2a, 2"]
+|===
+|Component version descriptor |latest_version_segment value |URL of the page
+
+|
+----
+name: colorado
+version: '5.2'
+----
+|`latest`
+|`https:<site-url>/colorado/5.2/get-started/tour.html`
+
+|
+----
+name: colorado
+version: '5.6'
+----
+|`latest`
+|`https:<site-url>/colorado/latest/get-started/tour.html`
+|===
+
+.Example: latest_version_segment=stable
+[cols="2a, 2a, 2"]
+|===
+|Component version descriptor |latest_version_segment value |URL of the page
+
+|
+----
+name: colorado
+version: '5.2'
+----
+|`stable`
+|`https:<site-url>/colorado/5.2/get-started/tour.html`
+
+|
+----
+name: colorado
+version: '5.6'
+----
+|`stable`
+|`https:<site-url>/colorado/stable/get-started/tour.html`
+|===
+
+== latest_prerelease_version_segment key
+
+The latest_prerelease_version_segment key replaces the actual version in the URL of resources in the latest prerelease with a symbolic prerelease version.
+
+WARNING: In order for a version be classified as a prerelease, the component must also have at least one non-prerelease version. If a component only has prerelease versions, the latest version is not classified as a prerelease even if the prerelease key is set in the component descriptor. 
+When a component only has prerelease versions, then the value of the latest_version_segment is used instead.
+
+.Example: latest_prerelease_version_segment=next
+[cols="2a, 2a, 2"]
+|===
+|Component version descriptor |latest_prerelease_version_segment value |URL of the page
+
+|
+----
+name: colorado
+version: '5.2'
+prerelease: -beta.2
+----
+|`next`
+|`https:<site-url>/colorado/5.2/get-started/tour.html`
+
+|
+----
+name: colorado
+version: '5.6'
+prerelease: -beta.2
+----
+|`next`
+|`https:<site-url>/colorado/next/get-started/tour.html`
+|===
+
+== latest_version_segment_strategy key
+
+The `latest_version_segment_strategy` key controls the replacement and redirect direction between publishable URLs containing the actual version and URLs containing the symbolic version. As the key's name implies, the selected strategy only applies to the latest version or latest prerelease version of a component version.
+
+The `latest_version_segment_strategy` key accepts the following built-in values:
+
+redirect:from:: Sets up redirects from the URLs using the symbolic version to the URLs using the actual version, which may be empty. 
++
+The symbolic version specified by the latest_version_segment key or latest_prerelease_version_segment key is replaced by the actual version in the latest component versions' page and asset URLs. 
++
+This strategy is currently ignored when the redirect facility is static.
+
+redirect:to:: Sets up redirects from the URLs using the non-empty actual version to the URLs using the symbolic version.
++
+The actual version is replaced by the symbolic version specified by the latest_version_segment key or latest_prerelease_version_segment key in the latest component versions' page and asset URLs. No change is made to the URL if the version is empty. 
++
+This strategy is transparently changed to replace when the redirect facility is static.
+
+replace:: Default. The non-empty actual version is replaced by the symbolic version specified by the latest_version_segment key or latest_prerelease_version_segment key in the latest component versions' page and asset URLs.
++
+`replace` is the default value when the latest_version_segment_strategy key isn't set, but the latest_version_segment key or latest_prerelease_version_segment key is assigned a value in the playbook. No change is made to the URL if the version is empty.
+
+=== Redirect to the symbolic version URLs
+
+This section explores the results of using the `redirect:to` strategy to redirect the URLs using the actual version of the latest component versions to the URLs using the symbolic version. 
+
+Suppose the following site playbook settings:
+
+----
+site:
+  title: The Ranges
+  url: https://docs.example.com
+urls:
+  latest_version_segment_strategy: redirect:to
+  latest_version_segment: current
+  redirect_facility: nginx
+----
+
+The redirect behavior of the `tour.adoc` page in either component version will be as follows:
+
+.Example: latest_version_segment_strategy=redirect:to
+[cols="3a, 2a, 3"]
+|===
+|Component version descriptor |latest_version_segment_strategy value |Redirect behavior
+
+|
+----
+name: colorado
+version: '5.2'
+----
+|`redirect:to`
+|No redirect. The page URL is: `https:docs.example.com/colorado/5.2/get-started/tour.html`
+
+|
+----
+name: colorado
+version: '5.6'
+----
+|`redirect:to`
+|Visits of `https:docs.example.com/colorado/next/get-started/tour.html` are redirected to `https:docs.example.com/colorado/current/get-started/tour.html`
+|===
+
+If a new component version (for example, 6.0) is added, the redirect rule is applied to the 6.0 component version.
+
+== redirect_facility
+
+Antora sets up automatic routing for start pages, symbolic latest versions, and page aliases according to the redirect facility you have specified.
+
+By default, Antora generates a static HTML file for each URL alias to redirect the visitor to the target page. Antora also has the ability to generate web server-specific configuration files that leverage the web server's redirect/rewrite facility to handle the routing instead.
+
+The redirect-facility key accepts the following values:
+
+diabled:: No redirect files are generated. If the site does not define any redirects, this becomes the effective value.
+
+gitlab:: A redirect file for GitLab Pages named __redirects_ is generated and placed at the root of the published site.
+
+httpd:: A redirect file for Apache httpd named _.htaccess_ is generated and placed at the root of the published site.
+
+netlify:: A redirect file for Netlify named __redirects_ is generated and placed at the root of the published site.
+
+nginx:: A redirect file for nginx named _rewrite.conf_ is generated and placed at the location _.etc/nginx/rewrite.conf_ in the published site.
+
+static:: (default) A static HTML file with the `http-equiv` meta element set to `refresh` is generated at the source page's URL. The file provides a redirect notice and routes the source page URL to the target page URL.
+
+Antora automatically assigns the value static to the redirect_facility key unless you explicitly configure it.
+
+
+

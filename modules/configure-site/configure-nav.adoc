@@ -1,5 +1,5 @@
-xref:setup-playbook.adoc[]
-
+.Configure Your Site
+* xref:setup-playbook.adoc[]
 * xref:site.adoc[] 
 ** xref:site-url.adoc[]
 ** xref:site-start-page.adoc[] 

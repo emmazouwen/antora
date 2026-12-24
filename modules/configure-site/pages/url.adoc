@@ -1,3 +1,0 @@
-= URLs for Content Sources
-
-The `url` key tells Antora where to find a content source repository.

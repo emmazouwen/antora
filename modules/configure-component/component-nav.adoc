@@ -1,0 +1,2 @@
+.Configure a Component Version
+* .xref:antora.adoc[] 

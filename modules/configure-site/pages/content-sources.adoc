@@ -43,7 +43,7 @@ content:
 |Accepts a list of exact tag names and name patterns to use from the repository specified in the content source.
 |No
 
-|xref:url.adoc[] 
+|url 
 |Accepts the URL of a git repository, which can either be an HTTPS URL or a local filesystem path.
 |Yes
 

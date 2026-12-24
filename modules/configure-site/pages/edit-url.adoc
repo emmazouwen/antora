@@ -35,7 +35,7 @@ When all or most of your content sources use the same `edit_url`, you can set it
 
 The `edit_url` key can be set on an individual content source even when it is set on the content key.
 
-== Disabole the edit URL
+== Disable the edit URL
 
 You can use the playbook to prevent the edit URL from being assigned to the pages of a content source. Doing so may influence whether the Edit this Page link for a page is shown in the UI.
 

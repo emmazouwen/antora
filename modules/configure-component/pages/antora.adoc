@@ -1,0 +1,7 @@
+= What is antora.yml?
+
+`antora.yml` is a configuration file that serves two crucial functions.
+
+* The presence of an `antora.yml` file at a content source root signals to Antora that it should find a sibling modules directory that contains source files that belong to a component version.
+* The `antora.yml` file at a content source root provides the required and optional component version metadata that Antora assigns to the source files it collects from the standard directories located in the modules folder.
+
