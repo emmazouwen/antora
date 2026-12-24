@@ -1,0 +1,39 @@
+= Output Keys
+
+The `output` key contains common output settings and a list of destination specifications.
+
+----
+output:
+  clean: true
+  dir: ./public
+  destinations:
+  - provider: fs
+  - provider: archive
+    path: ./public/blue.zip
+----
+
+.Available output keys
+[cols="1,3,1"]
+|===
+|Output Keys |Description |Required
+
+|clean
+|Specifies the user-facing URL extension used for HTML pages. Accepts the values `default`, `drop`, and `indexify`.
+|No
+
+|latest_prerelease_version_segment
+|Symbolic prerelease version that Antora uses to replace the actual version in the version segment of page and asset URLs. Only applies to the latest prerelease component version.
+|No
+
+|latest_version_segment
+|Symbolic version that Antora uses to replace the actual version in the version segment of page and asset URLs. Only applies to the latest component version.
+|No
+
+|latest_version_segment_strategy
+|Controls the replacement and redirect direction between URLs containing the actual version and URLs containing the symbolic version. Only applies to the latest component version or latest prerelease component version. Accepts the values `replace`, `redirect:to`, and `redirect:from`.
+|No
+
+|redirect_facility
+|Specifies whether Antora generates redirects as static HTML refresh pages or redirect configuration files. Accepts the values `disabled`, `gitlab`, `httpd`, `netlify`, `nginx`, and `static`.
+|No
+|===

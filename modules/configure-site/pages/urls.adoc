@@ -16,23 +16,23 @@ urls:
 |===
 |URLs Keys |Description |Required
 
-|html_extension_style
+|xref:_html_extension_style_key[html_extension_style]
 |Specifies the user-facing URL extension used for HTML pages. Accepts the values `default`, `drop`, and `indexify`.
 |No
 
-|latest_prerelease_version_segment
+|xref:_latest_prerelease_version_segment_key[latest_prerelease_version_segment]
 |Symbolic prerelease version that Antora uses to replace the actual version in the version segment of page and asset URLs. Only applies to the latest prerelease component version.
 |No
 
-|latest_version_segment
+|xref:_latest_version_segment_key[latest_version_segment]
 |Symbolic version that Antora uses to replace the actual version in the version segment of page and asset URLs. Only applies to the latest component version.
 |No
 
-|latest_version_segment_strategy
+|xref:_latest_version_segment_strategy_key[latest_version_segment_strategy]
 |Controls the replacement and redirect direction between URLs containing the actual version and URLs containing the symbolic version. Only applies to the latest component version or latest prerelease component version. Accepts the values `replace`, `redirect:to`, and `redirect:from`.
 |No
 
-|redirect_facility
+|xref:_redirect_facility_key[redirect_facility]
 |Specifies whether Antora generates redirects as static HTML refresh pages or redirect configuration files. Accepts the values `disabled`, `gitlab`, `httpd`, `netlify`, `nginx`, and `static`.
 |No
 |===
@@ -213,7 +213,7 @@ version: '5.6'
 
 If a new component version (for example, 6.0) is added, the redirect rule is applied to the 6.0 component version.
 
-== redirect_facility
+== redirect_facility key
 
 Antora sets up automatic routing for start pages, symbolic latest versions, and page aliases according to the redirect facility you have specified.
 
@@ -234,6 +234,4 @@ nginx:: A redirect file for nginx named _rewrite.conf_ is generated and placed a
 static:: (default) A static HTML file with the `http-equiv` meta element set to `refresh` is generated at the source page's URL. The file provides a redirect notice and routes the source page URL to the target page URL.
 
 Antora automatically assigns the value static to the redirect_facility key unless you explicitly configure it.
-
-
 
